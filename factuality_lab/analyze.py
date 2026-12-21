@@ -27,7 +27,13 @@ def load(path):
     groups = {tuple(r[k] for k in COHORT) for r in rows}
     if len(groups) != 1: raise ValueError("mixed cohorts; analyze separately")
     pairs = [(r["confidence"], r["correct"]) for r in rows]
-    return pairs, dict(zip(COHORT, next(iter(groups)))), hashlib.sha256(raw).hexdigest()
+    cohort = dict(zip(COHORT, next(iter(groups))))
+    for key in ("model", "model_sha256", "input_sha256", "dtype", "device", "max_tokens", "prompt_template"):
+        values = [r.get(key) for r in rows]
+        if any(v is not None for v in values):
+            if any(v != values[0] for v in values): raise ValueError(f"mixed or missing {key}; analyze separately")
+            cohort[key] = values[0]
+    return pairs, cohort, hashlib.sha256(raw).hexdigest()
 
 
 def main():
@@ -38,7 +44,12 @@ def main():
     if Path(a.input).resolve() == Path(a.out).resolve(): p.error("output must differ from input")
     pairs, cohort, digest = load(a.input)
     report = dict(schema_version=1, cohort=cohort, input_sha256=digest, reliability=reliability(pairs, a.bins), selective=selective(pairs), bootstrap=bootstrap(pairs, a.bins, a.bootstrap, a.seed))
-    Path(a.out).write_text(json.dumps(report, indent=2, allow_nan=False)+chr(10), encoding="utf-8")
+    payload = json.dumps(report, indent=2, allow_nan=False)+chr(10)
+    try:
+        with Path(a.out).open("x", encoding="utf-8", newline="\n") as handle:
+            handle.write(payload)
+    except FileExistsError:
+        p.error("output already exists")
     print(f"Analyzed {len(pairs)} rows; report: {a.out}")
 
 

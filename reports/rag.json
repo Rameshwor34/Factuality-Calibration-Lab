@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "cohort": {
+    "dataset": "HaluEval QA",
+    "mode": "BM25 short answer",
+    "split": "prefix",
+    "confidence_method": "geometric generated token probability",
+    "model_sha256": "844d828587d345f950f9eaf5ace5b86cd65a4ee8b7f49ebdd58a464c3331c6b6"
+  },
+  "input_sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+  "hits": 113,
+  "extractive": 88,
+  "empty": 0,
+  "exact": 48,
+  "reliability": {
+    "n": 128,
+    "ece": 0.4249494636068132,
+    "brier": 0.40508570483028883,
+    "bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 0,
+        "confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 2,
+        "confidence": 0.16305806701239095,
+        "accuracy": 0.5
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "count": 2,
+        "confidence": 0.23868052701245956,
+        "accuracy": 0.5
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "count": 1,
+        "confidence": 0.3501833527365047,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 2,
+        "confidence": 0.48267570786824066,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "count": 9,
+        "confidence": 0.5577718008914714,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "count": 17,
+        "confidence": 0.657497106124748,
+        "accuracy": 0.29411764705882354
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 27,
+        "confidence": 0.7534655229061741,
+        "accuracy": 0.25925925925925924
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 47,
+        "confidence": 0.8457923968391173,
+        "accuracy": 0.3404255319148936
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 21,
+        "confidence": 0.934674161678386,
+        "accuracy": 0.5714285714285714
+      }
+    ]
+  },
+  "selective": {
+    "aurc": 0.52793961266208,
+    "curve": [
+      {
+        "threshold": 0.9754629451695678,
+        "accepted": 1,
+        "coverage": 0.0078125,
+        "risk": 0.0
+      },
+      {
+        "threshold": 0.9705113000003077,
+        "accepted": 2,
+        "coverage": 0.015625,
+        "risk": 0.0
+      },
+      {
+        "threshold": 0.9669826200833195,
+        "accepted": 3,
+        "coverage": 0.0234375,
+        "risk": 0.0
+      },
+      {
+        "threshold": 0.9590678464117729,
+        "accepted": 4,
+        "coverage": 0.03125,
+        "risk": 0.25
+      },
+      {
+        "threshold": 0.9544924772863354,
+        "accepted": 5,
+        "coverage": 0.0390625,
+        "risk": 0.19999999999999996
+      },
+      {
+        "threshold": 0.9525189380425443,
+        "accepted": 6,
+        "coverage": 0.046875,
+        "risk": 0.16666666666666663
+      },
+      {
+        "threshold": 0.9450128630269607,
+        "accepted": 7,
+        "coverage": 0.0546875,
+        "risk": 0.2857142857142857
+      },
+      {
+        "threshold": 0.9411152983676575,
+        "accepted": 8,
+        "coverage": 0.0625,
+        "risk": 0.25
+      },
+      {
+        "threshold": 0.9369088391818474,
+        "accepted": 9,
+        "coverage": 0.0703125,
+        "risk": 0.2222222222222222
+      },
+      {
+        "threshold": 0.9334147155319835,
+        "accepted": 10,
+        "coverage": 0.078125,
+        "risk": 0.30000000000000004
+      },
+      {
+        "threshold": 0.9322028670346747,
+        "accepted": 11,
+        "coverage": 0.0859375,
+        "risk": 0.2727272727272727
+      },
+      {
+        "threshold": 0.9308851101275856,
+        "accepted": 12,
+        "coverage": 0.09375,
+        "risk": 0.33333333333333337
+      },
+      {
+        "threshold": 0.9268196232194754,
+        "accepted": 13,
+        "coverage": 0.1015625,
+        "risk": 0.3846153846153846
+      },
+      {
+        "threshold": 0.9247286205023147,
+        "accepted": 14,
+        "coverage": 0.109375,
+        "risk": 0.3571428571428571
+      },
+      {
+        "threshold": 0.9194448217078168,
+        "accepted": 15,
+        "coverage": 0.1171875,
+        "risk": 0.4
+      },
+      {
+        "threshold": 0.9147125054216912,
+        "accepted": 16,
+        "coverage": 0.125,
+        "risk": 0.375
+      },
+      {
+        "threshold": 0.9120470353251022,
+        "accepted": 17,
+        "coverage": 0.1328125,
+        "risk": 0.4117647058823529
+      },
+      {
+        "threshold": 0.911962227072791,
+        "accepted": 18,
+        "coverage": 0.140625,
+        "risk": 0.38888888888888884
+      },
+      {
+        "threshold": 0.9118917857699185,
+        "accepted": 19,
+        "coverage": 0.1484375,
+        "risk": 0.42105263157894735
+      },
+      {
+        "threshold": 0.9040898906758215,
+        "accepted": 20,
+        "coverage": 0.15625,
+        "risk": 0.4
+      },
+      {
+        "threshold": 0.9038850652866176,
+        "accepted": 21,
+        "coverage": 0.1640625,
+        "risk": 0.4285714285714286
+      },
+      {
+        "threshold": 0.8937981987947322,
+        "accepted": 22,
+        "coverage": 0.171875,
+        "risk": 0.40909090909090906
+      },
+      {
+        "threshold": 0.8918721508211211,
+        "accepted": 23,
+        "coverage": 0.1796875,
+        "risk": 0.4347826086956522
+      },
+      {
+        "threshold": 0.8914787537046411,
+        "accepted": 24,
+        "coverage": 0.1875,
+        "risk": 0.41666666666666663
+      },
+      {
+        "threshold": 0.8868904186907639,
+        "accepted": 25,
+        "coverage": 0.1953125,
+        "risk": 0.43999999999999995
+      },
+      {
+        "threshold": 0.8805410023578065,
+        "accepted": 26,
+        "coverage": 0.203125,
+        "risk": 0.46153846153846156
+      },
+      {
+        "threshold": 0.8790421410515178,
+        "accepted": 27,
+        "coverage": 0.2109375,
+        "risk": 0.4814814814814815
+      },
+      {
+        "threshold": 0.8789777179552458,
+        "accepted": 28,
+        "coverage": 0.21875,
+        "risk": 0.5
+      },
+      {
+        "threshold": 0.8680577286312031,
+        "accepted": 29,
+        "coverage": 0.2265625,
+        "risk": 0.5172413793103448
+      },
+      {
+        "threshold": 0.8674972454877196,
+        "accepted": 30,
+        "coverage": 0.234375,
+        "risk": 0.5
+      },
+      {
+        "threshold": 0.865654099259356,
+        "accepted": 31,
+        "coverage": 0.2421875,
+        "risk": 0.4838709677419355
+      },
+      {
+        "threshold": 0.8654510352501807,
+        "accepted": 32,
+        "coverage": 0.25,
+        "risk": 0.5
+      },
+      {
+        "threshold": 0.8604882500087713,
+        "accepted": 33,
+        "coverage": 0.2578125,
+        "risk": 0.48484848484848486
+      },
+      {
+        "threshold": 0.8590900282183733,
+        "accepted": 34,
+        "coverage": 0.265625,
+        "risk": 0.47058823529411764
+      },
+      {
+        "threshold": 0.858695657395345,
+        "accepted": 35,
+        "coverage": 0.2734375,
+        "risk": 0.4571428571428572
+      },
+      {
+        "threshold": 0.8581317564352353,
+        "accepted": 36,
+        "coverage": 0.28125,
+        "risk": 0.4722222222222222
+      },
+      {
+        "threshold": 0.8577409561133423,
+        "accepted": 37,
+        "coverage": 0.2890625,
+        "risk": 0.45945945945945943
+      },
+      {
+        "threshold": 0.8567823188719855,
+        "accepted": 38,
+        "coverage": 0.296875,
+        "risk": 0.4736842105263158
+      },
+      {
+        "threshold": 0.8545859268945081,
+        "accepted": 39,
+        "coverage": 0.3046875,
+        "risk": 0.4871794871794872
+      },
+      {
+        "threshold": 0.8540459014328743,
+        "accepted": 40,
+        "coverage": 0.3125,
+        "risk": 0.5
+      },
+      {
+        "threshold": 0.8537862735129507,
+        "accepted": 41,
+        "coverage": 0.3203125,
+        "risk": 0.5121951219512195
+      },
+      {
+        "threshold": 0.8517686862207731,
+        "accepted": 42,
+        "coverage": 0.328125,
+        "risk": 0.5238095238095238
+      },
+      {
+        "threshold": 0.8506863685844739,
+        "accepted": 43,
+        "coverage": 0.3359375,
+        "risk": 0.5116279069767442
+      },
+      {
+        "threshold": 0.8477342326210896,
+        "accepted": 44,
+        "coverage": 0.34375,
+        "risk": 0.5227272727272727
+      },
+      {
+        "threshold": 0.8470501558129817,
+        "accepted": 45,
+        "coverage": 0.3515625,
+        "risk": 0.5111111111111111
+      },
+      {
+        "threshold": 0.8459953617131692,
+        "accepted": 46,
+        "coverage": 0.359375,
+        "risk": 0.5
+      },
+      {
+        "threshold": 0.8432870481183437,
+        "accepted": 47,
+        "coverage": 0.3671875,
+        "risk": 0.4893617021276596
+      },
+      {
+        "threshold": 0.8421211794997009,
+        "accepted": 48,
+        "coverage": 0.375,
+        "risk": 0.5
+      },
+      {
+        "threshold": 0.8398305247735313,
+        "accepted": 49,
+        "coverage": 0.3828125,
+        "risk": 0.5102040816326531
+      },
+      {
+        "threshold": 0.8396071964776576,
+        "accepted": 50,
+        "coverage": 0.390625,
+        "risk": 0.52
+      },
+      {
+        "threshold": 0.8349869328771151,
+        "accepted": 51,
+        "coverage": 0.3984375,
+        "risk": 0.5294117647058824
+      },
+      {
+        "threshold": 0.8309107679290615,
+        "accepted": 52,
+        "coverage": 0.40625,
+        "risk": 0.5192307692307692
+      },
+      {
+        "threshold": 0.8297245703612828,
+        "accepted": 53,
+        "coverage": 0.4140625,
+        "risk": 0.5283018867924528
+      },
+      {
+        "threshold": 0.8274792189592454,
+        "accepted": 54,
+        "coverage": 0.421875,
+        "risk": 0.537037037037037
+      },
+      {
+        "threshold": 0.826098041752973,
+        "accepted": 55,
+        "coverage": 0.4296875,
+        "risk": 0.5272727272727273
+      },
+      {
+        "threshold": 0.8256539803983823,
+        "accepted": 56,
+        "coverage": 0.4375,
+        "risk": 0.5357142857142857
+      },
+      {
+        "threshold": 0.8242576523557663,
+        "accepted": 57,
+        "coverage": 0.4453125,
+        "risk": 0.543859649122807
+      },
+      {
+        "threshold": 0.8207896106068663,
+        "accepted": 58,
+        "coverage": 0.453125,
+        "risk": 0.5517241379310345
+      },
+      {
+        "threshold": 0.8205321532948213,
+        "accepted": 59,
+        "coverage": 0.4609375,
+        "risk": 0.5593220338983051
+      },
+      {
+        "threshold": 0.8200654863525362,
+        "accepted": 60,
+        "coverage": 0.46875,
+        "risk": 0.55
+      },
+      {
+        "threshold": 0.8196847530114701,
+        "accepted": 61,
+        "coverage": 0.4765625,
+        "risk": 0.5573770491803278
+      },
+      {
+        "threshold": 0.8183198979772103,
+        "accepted": 62,
+        "coverage": 0.484375,
+        "risk": 0.564516129032258
+      },
+      {
+        "threshold": 0.8164747001800186,
+        "accepted": 63,
+        "coverage": 0.4921875,
+        "risk": 0.5714285714285714
+      },
+      {
+        "threshold": 0.815580615409664,
+        "accepted": 64,
+        "coverage": 0.5,
+        "risk": 0.578125
+      },
+      {
+        "threshold": 0.8116807900867363,
+        "accepted": 65,
+        "coverage": 0.5078125,
+        "risk": 0.5846153846153845
+      },
+      {
+        "threshold": 0.8095960551500319,
+        "accepted": 66,
+        "coverage": 0.515625,
+        "risk": 0.5757575757575757
+      },
+      {
+        "threshold": 0.8064751930685357,
+        "accepted": 67,
+        "coverage": 0.5234375,
+        "risk": 0.582089552238806
+      },
+      {
+        "threshold": 0.8032439169574048,
+        "accepted": 68,
+        "coverage": 0.53125,
+        "risk": 0.5882352941176471
+      },
+      {
+        "threshold": 0.7913026500945503,
+        "accepted": 69,
+        "coverage": 0.5390625,
+        "risk": 0.5942028985507246
+      },
+      {
+        "threshold": 0.789566968801945,
+        "accepted": 70,
+        "coverage": 0.546875,
+        "risk": 0.6
+      },
+      {
+        "threshold": 0.7846241911930829,
+        "accepted": 71,
+        "coverage": 0.5546875,
+        "risk": 0.6056338028169015
+      },
+      {
+        "threshold": 0.7822698265153042,
+        "accepted": 72,
+        "coverage": 0.5625,
+        "risk": 0.6111111111111112
+      },
+      {
+        "threshold": 0.7783580234405728,
+        "accepted": 73,
+        "coverage": 0.5703125,
+        "risk": 0.6164383561643836
+      },
+      {
+        "threshold": 0.7732572283836389,
+        "accepted": 74,
+        "coverage": 0.578125,
+        "risk": 0.6081081081081081
+      },
+      {
+        "threshold": 0.7715632767627728,
+        "accepted": 75,
+        "coverage": 0.5859375,
+        "risk": 0.6133333333333333
+      },
+      {
+        "threshold": 0.7690097982557661,
+        "accepted": 76,
+        "coverage": 0.59375,
+        "risk": 0.618421052631579
+      },
+      {
+        "threshold": 0.7649701572590873,
+        "accepted": 77,
+        "coverage": 0.6015625,
+        "risk": 0.6233766233766234
+      },
+      {
+        "threshold": 0.7631241478907932,
+        "accepted": 78,
+        "coverage": 0.609375,
+        "risk": 0.6282051282051282
+      },
+      {
+        "threshold": 0.7627629513043508,
+        "accepted": 79,
+        "coverage": 0.6171875,
+        "risk": 0.6329113924050633
+      },
+      {
+        "threshold": 0.7618537631447381,
+        "accepted": 80,
+        "coverage": 0.625,
+        "risk": 0.625
+      },
+      {
+        "threshold": 0.7597111551410076,
+        "accepted": 81,
+        "coverage": 0.6328125,
+        "risk": 0.6296296296296297
+      },
+      {
+        "threshold": 0.7581692623048067,
+        "accepted": 82,
+        "coverage": 0.640625,
+        "risk": 0.6219512195121951
+      },
+      {
+        "threshold": 0.7564212748485472,
+        "accepted": 83,
+        "coverage": 0.6484375,
+        "risk": 0.6265060240963856
+      },
+      {
+        "threshold": 0.7523416281143597,
+        "accepted": 84,
+        "coverage": 0.65625,
+        "risk": 0.6190476190476191
+      },
+      {
+        "threshold": 0.7521964699723838,
+        "accepted": 85,
+        "coverage": 0.6640625,
+        "risk": 0.6235294117647059
+      },
+      {
+        "threshold": 0.7486943692078982,
+        "accepted": 86,
+        "coverage": 0.671875,
+        "risk": 0.627906976744186
+      },
+      {
+        "threshold": 0.7463938762148782,
+        "accepted": 87,
+        "coverage": 0.6796875,
+        "risk": 0.6206896551724138
+      },
+      {
+        "threshold": 0.7443645938355248,
+        "accepted": 88,
+        "coverage": 0.6875,
+        "risk": 0.625
+      },
+      {
+        "threshold": 0.7443115676913252,
+        "accepted": 89,
+        "coverage": 0.6953125,
+        "risk": 0.6292134831460674
+      },
+      {
+        "threshold": 0.7321571747090873,
+        "accepted": 90,
+        "coverage": 0.703125,
+        "risk": 0.6222222222222222
+      },
+      {
+        "threshold": 0.7278130362543462,
+        "accepted": 91,
+        "coverage": 0.7109375,
+        "risk": 0.6263736263736264
+      },
+      {
+        "threshold": 0.7107779543393321,
+        "accepted": 92,
+        "coverage": 0.71875,
+        "risk": 0.6304347826086957
+      },
+      {
+        "threshold": 0.7093542257084674,
+        "accepted": 93,
+        "coverage": 0.7265625,
+        "risk": 0.6344086021505376
+      },
+      {
+        "threshold": 0.7043432450357543,
+        "accepted": 94,
+        "coverage": 0.734375,
+        "risk": 0.6382978723404256
+      },
+      {
+        "threshold": 0.7038563020423798,
+        "accepted": 95,
+        "coverage": 0.7421875,
+        "risk": 0.631578947368421
+      },
+      {
+        "threshold": 0.6891752606421615,
+        "accepted": 96,
+        "coverage": 0.75,
+        "risk": 0.625
+      },
+      {
+        "threshold": 0.687882368707168,
+        "accepted": 97,
+        "coverage": 0.7578125,
+        "risk": 0.6185567010309279
+      },
+      {
+        "threshold": 0.6858724050155635,
+        "accepted": 98,
+        "coverage": 0.765625,
+        "risk": 0.6224489795918368
+      },
+      {
+        "threshold": 0.684255802587108,
+        "accepted": 99,
+        "coverage": 0.7734375,
+        "risk": 0.6262626262626263
+      },
+      {
+        "threshold": 0.6787793996323264,
+        "accepted": 100,
+        "coverage": 0.78125,
+        "risk": 0.63
+      },
+      {
+        "threshold": 0.6776305283216051,
+        "accepted": 101,
+        "coverage": 0.7890625,
+        "risk": 0.6336633663366337
+      },
+      {
+        "threshold": 0.6741388862093968,
+        "accepted": 102,
+        "coverage": 0.796875,
+        "risk": 0.6372549019607843
+      },
+      {
+        "threshold": 0.6700148342497265,
+        "accepted": 103,
+        "coverage": 0.8046875,
+        "risk": 0.6407766990291262
+      },
+      {
+        "threshold": 0.6658719257122467,
+        "accepted": 104,
+        "coverage": 0.8125,
+        "risk": 0.6442307692307692
+      },
+      {
+        "threshold": 0.6658439306126757,
+        "accepted": 105,
+        "coverage": 0.8203125,
+        "risk": 0.6476190476190475
+      },
+      {
+        "threshold": 0.6640652657547949,
+        "accepted": 106,
+        "coverage": 0.828125,
+        "risk": 0.6415094339622642
+      },
+      {
+        "threshold": 0.6496133739489423,
+        "accepted": 107,
+        "coverage": 0.8359375,
+        "risk": 0.6448598130841121
+      },
+      {
+        "threshold": 0.6242968313307041,
+        "accepted": 108,
+        "coverage": 0.84375,
+        "risk": 0.6481481481481481
+      },
+      {
+        "threshold": 0.6197130729935111,
+        "accepted": 109,
+        "coverage": 0.8515625,
+        "risk": 0.6513761467889908
+      },
+      {
+        "threshold": 0.6157326029429157,
+        "accepted": 110,
+        "coverage": 0.859375,
+        "risk": 0.6454545454545455
+      },
+      {
+        "threshold": 0.6142911876491693,
+        "accepted": 111,
+        "coverage": 0.8671875,
+        "risk": 0.6396396396396397
+      },
+      {
+        "threshold": 0.6102731278107005,
+        "accepted": 112,
+        "coverage": 0.875,
+        "risk": 0.6428571428571428
+      },
+      {
+        "threshold": 0.5896775367093469,
+        "accepted": 113,
+        "coverage": 0.8828125,
+        "risk": 0.6460176991150443
+      },
+      {
+        "threshold": 0.5861036505674881,
+        "accepted": 114,
+        "coverage": 0.890625,
+        "risk": 0.6491228070175439
+      },
+      {
+        "threshold": 0.5821601845921628,
+        "accepted": 115,
+        "coverage": 0.8984375,
+        "risk": 0.6434782608695653
+      },
+      {
+        "threshold": 0.5740875954109002,
+        "accepted": 116,
+        "coverage": 0.90625,
+        "risk": 0.6379310344827587
+      },
+      {
+        "threshold": 0.560230464421215,
+        "accepted": 117,
+        "coverage": 0.9140625,
+        "risk": 0.6324786324786325
+      },
+      {
+        "threshold": 0.5574017511891042,
+        "accepted": 118,
+        "coverage": 0.921875,
+        "risk": 0.6271186440677966
+      },
+      {
+        "threshold": 0.5459032844104134,
+        "accepted": 119,
+        "coverage": 0.9296875,
+        "risk": 0.6218487394957983
+      },
+      {
+        "threshold": 0.5149358656671463,
+        "accepted": 120,
+        "coverage": 0.9375,
+        "risk": 0.6166666666666667
+      },
+      {
+        "threshold": 0.5094458750554657,
+        "accepted": 121,
+        "coverage": 0.9453125,
+        "risk": 0.6198347107438016
+      },
+      {
+        "threshold": 0.49575643878873066,
+        "accepted": 122,
+        "coverage": 0.953125,
+        "risk": 0.6229508196721312
+      },
+      {
+        "threshold": 0.4695949769477507,
+        "accepted": 123,
+        "coverage": 0.9609375,
+        "risk": 0.6260162601626016
+      },
+      {
+        "threshold": 0.3501833527365047,
+        "accepted": 124,
+        "coverage": 0.96875,
+        "risk": 0.6290322580645161
+      },
+      {
+        "threshold": 0.27303284611829093,
+        "accepted": 125,
+        "coverage": 0.9765625,
+        "risk": 0.624
+      },
+      {
+        "threshold": 0.20432820790662823,
+        "accepted": 126,
+        "coverage": 0.984375,
+        "risk": 0.626984126984127
+      },
+      {
+        "threshold": 0.19383933897445002,
+        "accepted": 127,
+        "coverage": 0.9921875,
+        "risk": 0.6220472440944882
+      },
+      {
+        "threshold": 0.1322767950503319,
+        "accepted": 128,
+        "coverage": 1.0,
+        "risk": 0.625
+      }
+    ]
+  }
+}
