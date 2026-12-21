@@ -1,6 +1,6 @@
 # Factuality & Calibration Lab
 
-[**Open website**](https://rameshwor34.github.io/Factuality-Calibration-Lab/)
+[**Open website**](https://rameshwor34.github.io/Factuality-Calibration-Lab/) · [Research & protocol](https://rameshwor34.github.io/Factuality-Calibration-Lab/research.html)
 
 A reproducible analysis layer for externally judged closed-book factuality and RAG faithfulness. It separates answer generation and adjudication from confidence analysis. **No benchmark results are included.** The four-row fixture is synthetic and only tests the pipeline.
 
