@@ -23,6 +23,17 @@ The evidence experiment retrieves one of 9,936 unique supplied knowledge passage
 
 The separate generation check greedily produces up to 24 tokens from retrieved evidence for the first 128 questions. Evaluation stops before a newline-containing token. Lowercased word sequences measure exact answer agreement and contiguous copying from the passage. Copying alone cannot establish entailment. Geometric token probability measures confidence in the generated prefix. The report assigns zero confidence when no tokens remain.
 
+## Open-ended semantic cluster inputs
+
+The converter accepts one JSON object per question with id, dataset, split, cluster_protocol, groups (one externally assigned meaning label per draw) and correct (0/1 from an independent judgment of the designated answer). Group names are arbitrary within each question. It scores a fixed sample count using normalized empirical cluster entropy and writes records for the calibration analyzer.
+
+~~~sh
+python -m factuality_lab.semantic_entropy labeled-groups.jsonl --samples 8 --out semantic.jsonl
+python -m factuality_lab.analyze semantic.jsonl --out semantic-report.json
+~~~
+
+This does not generate or cluster answers. For a real study, pin the sampling and clustering protocol and compare with token confidence on the same questions. The binary HaluEval entropy and separate generation check are not evidence of open-ended semantic calibration.
+
 ## Quick start
 
 Requires Python 3.10+; analysis uses the standard library only.
