@@ -1,0 +1,4 @@
+{"id":"demo-1","dataset":"synthetic-demo","mode":"closed-book","split":"test","confidence_method":"illustrative","confidence":0.95,"correct":1}
+{"id":"demo-2","dataset":"synthetic-demo","mode":"closed-book","split":"test","confidence_method":"illustrative","confidence":0.8,"correct":0}
+{"id":"demo-3","dataset":"synthetic-demo","mode":"closed-book","split":"test","confidence_method":"illustrative","confidence":0.6,"correct":1}
+{"id":"demo-4","dataset":"synthetic-demo","mode":"closed-book","split":"test","confidence_method":"illustrative","confidence":0.2,"correct":0}
