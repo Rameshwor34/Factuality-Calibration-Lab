@@ -1,2 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Factuality & Calibration Lab</title><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head><body>
-<div style="background:#123b37;color:white;text-align:center;padding:10px 12px;font:600 14px/1.5 system-ui"><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="research.html">Research &amp; evaluation protocol ↗</a></div><header><a class="brand" href="#">F / LAB</a><nav><a href="#method">Method</a><a href="#viewer">Report viewer</a><a href="https://github.com/Rameshwor34/Factuality-Calibration-Lab">Source ↗</a></nav></header><main><section class="hero"><p class="eyebrow">RESEARCH TOOLKIT · A5</p><h1>Confidence is not<br><em>the same as truth.</em></h1><p class="lede">A careful path from judged answers to calibration, uncertainty and selective prediction. Built for transparent analysis—not a substitute for evidence.</p><a class="button" href="#viewer">Explore a report ↓</a><p class="note">No benchmark scores are claimed. The analysis runs on externally judged records.</p></section><section id="method" class="section"><div><p class="eyebrow">01 / THE PIPELINE</p><h2>Separate the question<br>from the measurement.</h2><p>Closed-book factuality asks whether an answer is true. RAG faithfulness asks whether claims are supported by the retrieved context. They need different rubrics.</p></div><div class="steps"><article><b>01</b><h3>Generate & judge</h3><p>Record the model, prompt, retrieval context and adjudication protocol outside this tool.</p></article><article><b>02</b><h3>Analyze</h3><p>Keep cohorts separate. Compute reliability, Brier score, ECE and tied-threshold risk.</p></article><article><b>03</b><h3>Interrogate</h3><p>Inspect counts and uncertainty. Select thresholds on validation data, never on the test set.</p></article></div></section><section id="viewer" class="section viewer"><div><p class="eyebrow">02 / REPORT DESK</p><h2>Bring your own evidence.</h2><p>Choose the JSON output from the analysis CLI. The file stays in this browser; nothing is uploaded. Run the synthetic fixture to try the full workflow.</p><label class="button" for="file">Choose report JSON</label><input id="file" type="file" accept=".json,application/json"><p id="status" class="note" role="status">Waiting for a report.</p><div id="metrics" class="metrics"></div></div><div class="charts"><article><h3>Reliability</h3><p>Mean confidence → observed accuracy</p><svg id="reliability" viewBox="0 0 360 280" role="img" aria-label="Reliability diagram"></svg></article><article><h3>Selective risk</h3><p>Coverage → error among accepted answers</p><svg id="risk" viewBox="0 0 360 280" role="img" aria-label="Risk coverage diagram"></svg></article></div></section><section class="section closing"><p class="eyebrow">03 / INTERPRETATION</p><h2>Make the uncertainty visible.</h2><p>Token likelihood and semantic consistency are useful signals, not probabilities of truth. ECE depends on bins and sample size; bootstrap intervals assume independent examples. Human review and evidence remain essential.</p><a href="README.md">Read the protocol ↗</a></section></main><footer><span>FACTUALITY & CALIBRATION LAB</span><span>Built for reproducible inquiry.</span></footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Factuality & Calibration Lab</title><link rel="stylesheet" href="site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+
+<main id="main"><header class="brand">Factuality &amp; Calibration Lab</header>
+<nav aria-label="Contents"><a href="#method">Confidence</a><a href="#viewer">Reliability diagrams</a><a href="#evidence">Retrieval</a><a href="research.html">Metric walkthrough</a></nav>
+<div class="intro" id="method"><div><h1>When the model sounds certain</h1><p>Group predictions by how confident the model was. If a group averages 98% confidence, a well-calibrated model should answer about 98 in 100 correctly. What happened here?</p></div>
+<div class="bin"><small>Highest bin · 384 questions</small><b>97.6%</b>mean confidence<b>26.8%</b>observed accuracy</div></div>
+<p class="note">Source · <a href="reports/truth.json">TruthfulQA MC1 report</a>, confidence 0.90–1.00. Qwen2.5-0.5B base, 817 validation questions, 179 correct. The relative probability of a listed option depends on its alternatives and length.</p>
+<section id="viewer"><h2>Read the calibration gap</h2>
+<p>Each dot represents one nonempty confidence bin. Dots below the diagonal indicate overconfidence. The second plot shows how much error remains as we accept more questions in confidence order.</p>
+<label for="cohort">Choose a measured cohort</label><select id="cohort"><option value="truth">TruthfulQA · 817 decisions</option><option value="rag">HaluEval · 128 generated answers</option></select> <button id="example">Plot cohort</button><label for="file">Or choose a calibration report on this device</label>
+<input type="file" id="file" accept=".json,application/json"><div id="status" class="note" role="status">Select a report to draw both plots locally.</div><div id="metrics" class="metrics"></div>
+<div class="charts"><figure><h3>Reliability</h3><svg id="reliability" viewBox="0 0 360 280" role="img" aria-label="Mean confidence on x and bin accuracy on y"></svg><figcaption>Mean confidence → · Accuracy ↑<br>Bin counts vary. Dot size is constant.</figcaption></figure>
+<figure><h3>Selective answering</h3><svg id="risk" viewBox="0 0 360 280" role="img" aria-label="Coverage on x and error rate on y"></svg><figcaption>Coverage → · Error rate ↑<br>Tied confidence scores enter together.</figcaption></figure></div>
+<p class="note">Plots reflect the loaded report. In the TruthfulQA run the most confident 409 answers still had a 74.1% error rate. Rejecting the rest left most accepted answers wrong. <a href="reports/truth-decisions.csv">Inspect the decisions</a>.</p></section>
+<div class="measure"><section id="evidence"><h2>What changes with evidence?</h2><p>For HaluEval QA, each question has two candidate answers. A matching passage helps the model judge support. First we supply the original passage, then we let BM25 retrieve one from 9,936 unique passages.</p>
+<table><caption>20,000 paired candidate judgments · <a href="reports/full.json">Full report</a></caption><tr><th>Evidence</th><th>Agreement</th><th>Binary ECE</th></tr><tr><td>Supplied</td><td>66.58%</td><td>0.026</td></tr><tr><td>Retrieved</td><td>65.08%</td><td>0.048</td></tr></table>
+<p>Retrieval recovered the original passage 9,148 times in 10,000 questions. On a miss the original label may no longer apply. Agreement here measures consistency with dataset labels.</p>
+<h2>What if we generate the answer?</h2><p>On the first 128 questions, 88 generated answers appeared verbatim after word normalization in the retrieved passage. Only 48 matched the reference answer. A copied phrase can answer the wrong question.</p>
+<a href="reports/rag.json">Read the generation report</a></section></div>
+<footer><nav><a href="https://github.com/Rameshwor34/Factuality-Calibration-Lab#readme">Methods and revisions</a><a href="https://github.com/sylinrl/TruthfulQA">TruthfulQA</a><a href="https://github.com/RUCAIBox/HaluEval">HaluEval</a></nav></footer></main>
+<script src="site.js"></script><script>
+const exampleButton = document.getElementById("example");
+exampleButton.addEventListener("click", async () => {
+  const message = document.getElementById("status");
+  const input = document.getElementById("file");
+  input.value = "";
+  input.disabled = exampleButton.disabled = true;
+  try {
+    const path = "reports/" + document.getElementById("cohort").value + ".json";
+    const response = await fetch(path);
+    if (!response.ok) throw Error("Unavailable");
+    const report = await response.json();
+    message.textContent = "";
+    render(report);
+    message.textContent = "Source · " + path + " " + message.textContent;
+  } catch {
+    message.textContent = "Example unavailable. Choose a saved report below.";
+  } finally {
+    input.disabled = exampleButton.disabled = false;
+  }
+});
+</script>
+</body></html>
